@@ -77,7 +77,7 @@ function find() {
   const k = encodeURIComponent($('keyword').value), c = $('category').value;
   load('/api/v1/products?keyword=' + k, 'db', d => ({ total: d.length, items: d }));
   load('/api/v1/search?keyword=' + k + (c ? '&category=' + encodeURIComponent(c) : ''), 'es',
-       d => ({ total: d.totalElements, items: d.content }));
+       d => ({ total: d.page.totalElements, items: d.content }));
 }
 async function cut() {
   const box = $('pieces'); box.textContent = '';
